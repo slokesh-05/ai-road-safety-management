@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Upload Complaint | RoadCare AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Upload road damage complaint</h1>
+                        <p class="text-secondary mb-0">Capture location automatically and attach one road image for the first module.</p>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm" type="button" id="capture-location">Use current GPS</button>
+                </div>
+                <form method="post" enctype="multipart/form-data" id="complaint-form">
+                    {{ form.hidden_tag() }}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            {{ form.title.label(class="form-label") }}
+                            {{ form.title(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.damage_type.label(class="form-label") }}
+                            {{ form.damage_type(class="form-select") }}
+                        </div>
+                        <div class="col-12">
+                            {{ form.description.label(class="form-label") }}
+                            {{ form.description(class="form-control", rows="4") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.road_type.label(class="form-label") }}
+                            {{ form.road_type(class="form-select") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.landmark.label(class="form-label") }}
+                            {{ form.landmark(class="form-control") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.latitude.label(class="form-label") }}
+                            {{ form.latitude(class="form-control", readonly=true) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.longitude.label(class="form-label") }}
+                            {{ form.longitude(class="form-control", readonly=true) }}
+                        </div>
+                        <div class="col-12">
+                            {{ form.address_text.label(class="form-label") }}
+                            {{ form.address_text(class="form-control") }}
+                        </div>
+                        <div class="col-12">
+                            {{ form.image.label(class="form-label") }}
+                            {{ form.image(class="form-control") }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        {{ form.submit(class="btn btn-brand") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/complaint-form.js') }}"></script>
+{% endblock %}

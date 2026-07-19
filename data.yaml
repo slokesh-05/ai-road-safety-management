@@ -1,0 +1,9 @@
+path: dataset/road-damage
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: pothole
+  1: longitudinal_crack
+  2: transverse_crack
+  3: alligator_crack

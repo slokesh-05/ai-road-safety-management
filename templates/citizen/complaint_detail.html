@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Complaint Details | RoadCare AI{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h1 class="h3 mb-1">{{ complaint.title }}</h1>
+                        <p class="text-secondary mb-0">{{ complaint.complaint_code }}</p>
+                    </div>
+                    <span class="badge text-bg-dark">{{ complaint.priority_level|title }}</span>
+                </div>
+                <hr>
+                <p>{{ complaint.description }}</p>
+                <div class="row g-3">
+                    <div class="col-md-6"><strong>Damage Type:</strong> {{ complaint.damage_type.replace('_', ' ')|title }}</div>
+                    <div class="col-md-6"><strong>Road Type:</strong> {{ complaint.road_type.replace('_', ' ')|title }}</div>
+                    <div class="col-md-6"><strong>Status:</strong> {{ complaint.status.replace('_', ' ')|title }}</div>
+                    <div class="col-md-6"><strong>Severity:</strong> {{ complaint.severity_score }}</div>
+                    <div class="col-md-6"><strong>Duplicate Confidence:</strong> {{ complaint.duplicate_confidence }}%</div>
+                    <div class="col-md-6"><strong>Location:</strong> {{ complaint.latitude }}, {{ complaint.longitude }}</div>
+                    <div class="col-12"><strong>Address:</strong> {{ complaint.address_text or 'Not provided' }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h5">Uploaded image</h2>
+                {% if complaint.images %}
+                    <img
+                        class="img-fluid rounded-3 border"
+                        src="{{ url_for('static', filename='img/placeholder-road.svg') }}"
+                        alt="Road damage placeholder"
+                    >
+                    <p class="small text-secondary mt-2 mb-0">
+                        Stored file: {{ complaint.images[0].original_name }}
+                    </p>
+                {% else %}
+                    <p class="text-secondary mb-0">No image available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Home | RoadCare AI{% endblock %}
+{% block content %}
+<section class="hero-card p-5 rounded-4 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge text-bg-light mb-3">Citizen Road Safety Portal</span>
+            <h1 class="display-5 fw-bold">Report road damage with GPS, image evidence, and live tracking.</h1>
+            <p class="lead text-secondary mt-3">
+                RoadCare AI helps municipal teams receive structured complaints faster, with severity-based prioritization ready for the next module.
+            </p>
+            <div class="d-flex gap-3 mt-4">
+                <a class="btn btn-brand btn-lg" href="{{ url_for('auth.register') }}">Create account</a>
+                <a class="btn btn-outline-dark btn-lg" href="{{ url_for('auth.login') }}">Sign in</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="metric-grid">
+                <div class="metric-tile">
+                    <span class="metric-label">Recent Cases</span>
+                    <strong class="metric-value">{{ recent_complaints|length }}</strong>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-label">Priority Logic</span>
+                    <strong class="metric-value">Enabled</strong>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-label">GPS Intake</span>
+                    <strong class="metric-value">Live</strong>
+                </div>
+                <div class="metric-tile">
+                    <span class="metric-label">Uploads</span>
+                    <strong class="metric-value">Ready</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Latest Submitted Complaints</h2>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-sm btn-outline-dark">Start reporting</a>
+        </div>
+        {% if recent_complaints %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Title</th>
+                            <th>Damage Type</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in recent_complaints %}
+                            <tr>
+                                <td>{{ complaint.complaint_code }}</td>
+                                <td>{{ complaint.title }}</td>
+                                <td>{{ complaint.damage_type.replace('_', ' ')|title }}</td>
+                                <td><span class="badge text-bg-dark">{{ complaint.priority_level|title }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-secondary mb-0">No complaints have been filed yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Complaint History | RoadCare AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-1">Complaint history</h1>
+        <p class="text-secondary mb-0">All citizen submissions in one place.</p>
+    </div>
+    <a class="btn btn-brand" href="{{ url_for('citizen.new_complaint') }}">New complaint</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% if complaints %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Damage</th>
+                            <th>Status</th>
+                            <th>Severity</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in complaints %}
+                            <tr>
+                                <td><a href="{{ url_for('citizen.complaint_detail', complaint_id=complaint.id) }}">{{ complaint.complaint_code }}</a></td>
+                                <td>{{ complaint.damage_type.replace('_', ' ')|title }}</td>
+                                <td>{{ complaint.status.replace('_', ' ')|title }}</td>
+                                <td>{{ complaint.severity_score }}</td>
+                                <td>{{ complaint.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-secondary mb-0">No complaints available yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
